@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing recorder</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+  :root { --bg:#f6f7f9; --fg:#1b1f24; --line:#d5d9df; --accent:#1f6feb; --muted:#5b6470; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --fg:#e6e9ee; --line:#2d333b; --accent:#5aa2ff; --muted:#98a2b0; }
+  }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:.875rem; margin-bottom:16px; word-break:break-all; }
+  .CodeMirror { height:340px; border:1px solid var(--line); border-radius:6px; font-size:14px; }
+  .bar { display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+  button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--line);
+           background:transparent; color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  button:disabled { opacity:.5; cursor:default; }
+  #status { color:var(--muted); font-size:.875rem; }
+  pre { background:transparent; border:1px solid var(--line); border-radius:6px; padding:12px;
+        min-height:60px; white-space:pre-wrap; overflow-x:auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Python editor with change recording</h1>
+  <div class="meta">Session {{ session_id }}</div>
+  <textarea id="code">print("hello")</textarea>
+  <div class="bar">
+    <button class="primary" id="submit">Submit history</button>
+    {% if enable_run %}<button id="run">Run code</button>{% endif %}
+    <span id="status">0 changes recorded</span>
+  </div>
+  {% if enable_run %}<pre id="output" aria-live="polite">Output appears here.</pre>{% endif %}
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script>
+const SESSION_ID = "{{ session_id }}";
+const t0 = performance.now();
+const events = [];
+const $ = id => document.getElementById(id);
+
+const cm = CodeMirror.fromTextArea($("code"), {
+  mode: "python", lineNumbers: true, indentUnit: 4, indentWithTabs: false,
+  extraKeys: { Tab: c => c.execCommand("insertSoftTab") }
+});
+
+// Registered after the initial content is set, so only user changes are logged.
+cm.on("change", (_, c) => {
+  events.push({
+    t: Math.round(performance.now() - t0),
+    fl: c.from.line, fc: c.from.ch, tl: c.to.line, tc: c.to.ch,
+    ins: c.text.join("\n"), rem: c.removed.join("\n"), o: c.origin || null
+  });
+  $("status").textContent = events.length + " changes recorded";
+});
+
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                               body: JSON.stringify(body) });
+  return { ok: r.ok, data: await r.json() };
+}
+
+$("submit").onclick = async () => {
+  $("submit").disabled = true;
+  const { ok, data } = await post("/api/submit",
+    { session_id: SESSION_ID, events, final_code: cm.getValue() });
+  $("status").textContent = ok ? "Submitted " + data.events + " changes." : data.error;
+  if (!ok) $("submit").disabled = false;
+};
+
+if ($("run")) $("run").onclick = async () => {
+  $("output").textContent = "Running...";
+  const { data } = await post("/api/run", { code: cm.getValue() });
+  $("output").textContent = data.error || (data.stdout + data.stderr) || "(no output)";
+};
+</script>
+</body>
+</html>
