@@ -35,13 +35,14 @@ def cursor():
 
 @app.get("/")
 def index():
-    sid = str(uuid.uuid4())  # new session on every page open
-    with cursor() as cur:
-        cur.execute(
-            "INSERT INTO sessions (session_id, user_agent) VALUES (%s, %s)",
-            (sid, (request.user_agent.string or "")[:255]),
-        )
-    return render_template("index.html", session_id=sid, enable_run=ENABLE_RUN)
+  #  sid = str(uuid.uuid4())  # new session on every page open
+  #  with cursor() as cur:
+  #      cur.execute(
+  #          "INSERT INTO sessions (session_id, user_agent) VALUES (%s, %s)",
+  #          (sid, (request.user_agent.string or "")[:255]),
+  #      )
+  #  return render_template("index.html", session_id=sid, enable_run=ENABLE_RUN)
+  return "Hello World. DM"
 
 
 @app.post("/api/submit")
