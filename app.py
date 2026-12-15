@@ -14,7 +14,7 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB per request
 DB = dict(
     host=os.getenv("DB_HOST", "readandconnect.mysql.pythonanywhere-services.com"),
     user=os.getenv("DB_USER", "readandconnect"),
-    password=os.getenv("DB_PASSWORD", "MU!9ptF@heaBGw_"),
+    password=os.getenv("DB_PASSWORD", "KUBaikal2311!"),
     database=os.getenv("DB_NAME", "readandconnect$default"),
 )
 # Running submitted code executes it ON THE SERVER. Off unless explicitly enabled.
