@@ -15,7 +15,7 @@ DB = dict(
     host=os.getenv("DB_HOST", "readandconnect.mysql.pythonanywhere-services.com"),
     user=os.getenv("DB_USER", "readandconnect"),
     password=os.getenv("DB_PASSWORD", "KUBaikal2311!"),
-    database=os.getenv("DB_NAME", "readandconnect$default"),
+    database=os.getenv("DB_NAME", "readandconnect$codetest2"),
 )
 # Running submitted code executes it ON THE SERVER. Off unless explicitly enabled.
 ENABLE_RUN = os.getenv("ENABLE_RUN") == "1"
