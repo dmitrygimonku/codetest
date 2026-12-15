@@ -10,7 +10,7 @@
   @media (prefers-color-scheme: dark) {
     :root { --bg:#14171c; --fg:#e6e9ee; --line:#2d333b; --accent:#5aa2ff; --muted:#98a2b0; }
   }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px stem-ui, sans-serif; }
   main { max-width:860px; margin:0 auto; padding:24px 16px; }
   h1 { font-size:1.4rem; margin:0 0 4px; }
   .meta { color:var(--muted); font-size:.875rem; margin-bottom:16px; word-break:break-all; }
@@ -39,8 +39,8 @@
   {% if enable_run %}<pre id="output" aria-live="polite">Output appears here.</pre>{% endif %}
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.36.7/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.36.7/mode/python/python.min.js"></script>
 <script>
 const SESSION_ID = "{{ session_id }}";
 const t0 = performance.now();
