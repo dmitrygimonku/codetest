@@ -41,7 +41,7 @@ def index():
             "INSERT INTO sessions (session_id, user_agent) VALUES (%s, %s)",
             (sid, (request.user_agent.string or "")[:255]),
         )
-  return render_template("index.html", session_id=sid, enable_run=ENABLE_RUN)
+    return render_template("index.html", session_id=sid, enable_run=ENABLE_RUN)
   
 
 
