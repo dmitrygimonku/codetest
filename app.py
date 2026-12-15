@@ -89,6 +89,12 @@ def get_session(sid):
     return jsonify(session_id=sid, created_at=s[0], submitted_at=s[1], final_code=s[2], events=events)
 
 
+@app.get("/replay")
+@app.get("/replay/<sid>")
+def replay(sid=None):
+    return render_template("replay.html", session_id=sid or request.args.get("session_id", ""))
+
+
 @app.post("/api/run")
 def run():
     if not ENABLE_RUN:
