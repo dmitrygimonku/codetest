@@ -1,3 +1,4 @@
+#test comment
 import os
 import subprocess
 import sys
@@ -11,10 +12,10 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB per request
 
 DB = dict(
-    host=os.getenv("DB_HOST", "localhost"),
-    user=os.getenv("DB_USER", "root"),
-    password=os.getenv("DB_PASSWORD", ""),
-    database=os.getenv("DB_NAME", "keylog"),
+    host=os.getenv("DB_HOST", "readandconnect.mysql.pythonanywhere-services.com"),
+    user=os.getenv("DB_USER", "readandconnect"),
+    password=os.getenv("DB_PASSWORD", "MU!9ptF@heaBGw_"),
+    database=os.getenv("DB_NAME", "readandconnect$default"),
 )
 # Running submitted code executes it ON THE SERVER. Off unless explicitly enabled.
 ENABLE_RUN = os.getenv("ENABLE_RUN") == "1"
